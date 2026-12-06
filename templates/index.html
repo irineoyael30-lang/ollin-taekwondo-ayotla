@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Ollin Taekwondo Ayotla. Disciplina, respeto y superación a través del taekwondo.">
+  <title>Ollin Taekwondo Ayotla</title>
+
+  <style>
+    :root {
+      --negro: #101010;
+      --negro-2: #191919;
+      --blanco: #f5f5f5;
+      --gris: #bdbdbd;
+      --rojo: #b5121b;
+      --naranja: #d96a2b;
+      --ancho: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .envoltura { width: min(92%, var(--ancho)); margin: 0 auto; }
+
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(12,12,12,.96);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .barra-interior {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .identidad {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .identidad img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .identidad strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    .identidad small {
+      color: var(--gris);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: #ff7777; }
+
+    .boton {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 21px;
+      border-radius: 4px;
+      border: 1px solid var(--rojo);
+      background: var(--rojo);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .boton:hover {
+      background: var(--naranja);
+      border-color: var(--naranja);
+      transform: translateY(-1px);
+    }
+
+    .boton-secundario {
+      background: transparent;
+      border-color: rgba(255,255,255,.5);
+    }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.58) 55%, rgba(0,0,0,.35)),
+        linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.55)),
+        url("/static/IMG/portada-ollin.jpg") center/cover no-repeat;
+    }
+
+    .hero-contenido {
+      padding: 100px 0;
+      max-width: 760px;
+    }
+
+    .etiqueta {
+      color: #ff7777;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 70px);
+      line-height: 1.05;
+      margin: 18px 0;
+    }
+
+    .hero-subtitulo {
+      letter-spacing: 4px;
+      font-weight: bold;
+      color: #eee;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #ddd;
+      font-size: 18px;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    section { padding: 86px 0; }
+    .seccion-oscura { background: #151515; }
+
+    .titulo-seccion {
+      text-align: center;
+      margin: 0 auto 42px;
+      max-width: 760px;
+    }
+
+    .titulo-seccion h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin: 8px 0 12px;
+    }
+
+    .titulo-seccion p {
+      color: var(--gris);
+      margin: 0;
+    }
+
+    .linea {
+      display: block;
+      width: 62px;
+      height: 3px;
+      background: var(--rojo);
+      margin: 16px auto;
+    }
+
+    .texto-nosotros {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      color: #d1d1d1;
+      font-size: 17px;
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 42px;
+    }
+
+    .tarjeta {
+      padding: 28px;
+      background: #202020;
+      border: 1px solid #333;
+      border-top: 3px solid var(--rojo);
+      border-radius: 5px;
+    }
+
+    .tarjeta h3 {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    .tarjeta p {
+      color: var(--gris);
+      margin: 0;
+    }
+
+    .valores {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .valor {
+      padding: 9px 17px;
+      border: 1px solid #484848;
+      border-radius: 30px;
+      color: #eee;
+    }
+
+    .galeria { background: #101010; }
+
+    .contenedor-galeria {
+      position: relative;
+      width: min(900px, 100%);
+      height: clamp(260px, 55vw, 540px);
+      margin: 0 auto;
+      overflow: hidden;
+      background: #171414;
+      border: 1px solid #333;
+      border-radius: 7px;
+    }
+
+    .imagen-galeria {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      cursor: zoom-in;
+      transition: opacity .8s ease;
+    }
+
+    .imagen-galeria.activa { opacity: 1; }
+
+    .galeria-cargando {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #ccc;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .control-galeria {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 1px solid #ffffff80;
+      border-radius: 50%;
+      background: #a20f19dd;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .control-galeria:hover { background: var(--naranja); }
+    .control-galeria.anterior { left: 15px; }
+    .control-galeria.siguiente { right: 15px; }
+
+    .indicadores-galeria {
+      position: absolute;
+      z-index: 4;
+      bottom: 13px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 55px;
+    }
+
+    .indicador-galeria {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #ffffff80;
+      cursor: pointer;
+    }
+
+    .indicador-galeria.activo {
+      background: #e32932;
+      transform: scale(1.35);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 45px;
+      background: rgba(0,0,0,.96);
+      backdrop-filter: blur(7px);
+    }
+
+    .lightbox.activo { display: flex; }
+
+    .lightbox-imagen {
+      max-width: 90vw;
+      max-height: 84vh;
+      object-fit: contain;
+      border: 2px solid var(--rojo);
+      border-radius: 5px;
+    }
+
+    .lightbox-cerrar,
+    .lightbox-control {
+      position: absolute;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: var(--rojo);
+      cursor: pointer;
+      width: 45px;
+      height: 45px;
+      font-size: 28px;
+    }
+
+    .lightbox-cerrar {
+      top: 18px;
+      right: 22px;
+    }
+
+    .lightbox-control {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-anterior { left: 20px; }
+    .lightbox-siguiente { right: 20px; }
+
+    .lightbox-contador {
+      position: absolute;
+      bottom: 15px;
+      color: white;
+      letter-spacing: 2px;
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .contacto-grid p { color: var(--gris); }
+
+    .mapa {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      background: #202020;
+      border: 1px solid #383838;
+      border-radius: 5px;
+    }
+
+    .mapa p { max-width: 400px; }
+
+    footer {
+      padding: 27px 0;
+      text-align: center;
+      background: #090909;
+      color: #999;
+      font-size: 13px;
+    }
+
+    .whatsapp-flotante {
+      position: fixed;
+      z-index: 1500;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #20bd5a;
+      color: white;
+      text-decoration: none;
+      font-size: 28px;
+      box-shadow: 0 5px 20px #0008;
+    }
+
+    @media (max-width: 800px) {
+      .barra-interior {
+        flex-wrap: wrap;
+        padding: 10px 0;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+        padding: 7px 0;
+      }
+
+      .barra-interior > .boton {
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+
+      .hero { min-height: 570px; }
+      .rejilla { grid-template-columns: 1fr; }
+      .contacto-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .identidad img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .identidad strong { font-size: 12px; }
+      nav { gap: 13px; }
+      nav a { font-size: 12px; }
+      .hero-contenido { padding: 75px 0; }
+      .hero p { font-size: 16px; }
+      section { padding: 65px 0; }
+
+      .control-galeria {
+        width: 37px;
+        height: 37px;
+      }
+
+      .lightbox { padding: 12px; }
+
+      .lightbox-imagen {
+        max-width: 96vw;
+        max-height: 76vh;
+      }
+
+      .lightbox-anterior { left: 5px; }
+      .lightbox-siguiente { right: 5px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="barra">
+    <div class="envoltura barra-interior">
+
+      <a class="identidad" href="#inicio" aria-label="Ollin Taekwondo Ayotla, inicio">
+        <img src="/static/IMG/logo-ollin.png" alt="Logotipo de Ollin Taekwondo">
+        <span>
+          <strong>OLLIN TAEKWONDO</strong>
+          <small>IMPD · AYOTLA</small>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <a class="boton" href="#" id="botonInformes">Solicitar información</a>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="envoltura hero-contenido">
+
+        <span class="etiqueta">
+          INSTITUTO METODOLÓGICO PARA LA PREPARACIÓN DEPORTIVA
+        </span>
+
+        <h1>Bienvenidos a<br>Ollin Taekwondo Ayotla</h1>
+
+        <div class="hero-subtitulo">
+          DISCIPLINA · RESPETO · SUPERACIÓN
+        </div>
+
+        <p>
+          Formamos personas fuertes dentro y fuera del tatami a través
+          de la práctica del taekwondo, el esfuerzo constante y los
+          valores que acompañan cada entrenamiento.
+        </p>
+
+        <div class="acciones">
+          <a class="boton" href="#" id="botonContacto">Solicitar información</a>
+          <a class="boton boton-secundario" href="#nosotros">Conoce nuestra escuela</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="nosotros" class="seccion-oscura">
+      <div class="envoltura">
+
+        <div class="titulo-seccion">
+          <span class="etiqueta">CONÓCENOS</span>
+          <h2>Sobre nuestra escuela</h2>
+          <span class="linea"></span>
+          <p>
+            Una formación deportiva que impulsa el desarrollo físico,
+            mental y personal.
+          </p>
+        </div>
+
+        <p class="texto-nosotros">
+          Ollin Taekwondo Ayotla forma parte de IMPD Ollin Taekwondo,
+          Instituto Metodológico Para la Preparación Deportiva.
+          Nuestra propuesta integra la enseñanza del taekwondo,
+          la disciplina y el desarrollo de hábitos positivos,
+          en un ambiente de respeto y superación.
+        </p>
+
+        <div class="rejilla">
+
+          <article class="tarjeta">
+            <h3>Nuestra misión</h3>
+            <p>
+              Promover la formación deportiva y personal mediante
+              la enseñanza del taekwondo, fortaleciendo la disciplina,
+              el respeto, la constancia y la confianza.
+            </p>
+          </article>
+
+          <article class="tarjeta">
+            <h3>Nuestra visión</h3>
+            <p>
+              Consolidar una comunidad deportiva comprometida con
+              el aprendizaje, la preparación y el crecimiento de
+              sus practicantes dentro y fuera del tatami.
+            </p>
+          </article>
+
+          <article class="tarjeta">
+            <h3>Nuestros valores</h3>
+            <p>
+              Fomentamos el respeto, la perseverancia, la responsabilidad,
+              el autocontrol, la honestidad y el espíritu de superación.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="valores" aria-label="Valores de la escuela">
+          <span class="valor">Disciplina</span>
+          <span class="valor">Respeto</span>
+          <span class="valor">Perseverancia</span>
+          <span class="valor">Autocontrol</span>
+          <span class="valor">Superación</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="galeria" id="galeria">
+      <div class="envoltura">
+
+        <div class="titulo-seccion">
+          <span class="etiqueta">OLLIN EN ACCIÓN</span>
+          <h2>Galería</h2>
+          <span class="linea"></span>
+          <p>
+            Conoce nuestras actividades, entrenamientos y experiencias
+            dentro del taekwondo.
+          </p>
+        </div>
+
+        <div class="contenedor-galeria" id="contenedorGaleria">
+
+          <div class="galeria-cargando">
+            Cargando fotografías...
+          </div>
+
+          <button
+            class="control-galeria anterior"
+            id="fotoAnterior"
+            aria-label="Fotografía anterior">
+            &#10094;
+          </button>
+
+          <button
+            class="control-galeria siguiente"
+            id="fotoSiguiente"
+            aria-label="Fotografía siguiente">
+            &#10095;
+          </button>
+
+          <div class="indicadores-galeria" id="indicadoresGaleria"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion-oscura">
+      <div class="envoltura contacto-grid">
+
+        <div>
+          <span class="etiqueta">DA EL SIGUIENTE PASO</span>
+
+          <h2>Comienza tu camino en el taekwondo</h2>
+
+          <p>
+            Solicita información sobre clases, horarios, costos,
+            requisitos de inscripción y detalles de nuestra
+            formación deportiva.
+          </p>
+
+          <a class="boton" href="#" id="botonContactoSeccion">
+            Contactar por WhatsApp
+          </a>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Ollin Taekwondo Ayotla</h3>
+          <p>Disciplina · Respeto · Superación</p>
+          <p>
+            Comunícate con nosotros para conocer más sobre la escuela
+            y las clases.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="ubicacion">
+      <div class="envoltura">
+
+        <div class="titulo-seccion">
+          <span class="etiqueta">ENCUÉNTRANOS</span>
+          <h2>Ubicación</h2>
+          <span class="linea"></span>
+          <p>Consulta nuestra ubicación y planea tu visita.</p>
+        </div>
+
+        <div class="mapa">
+          <div>
+            <h3>Ollin Taekwondo Ayotla</h3>
+
+            <p>
+              Abre el mapa para consultar la ubicación exacta
+              y las indicaciones para llegar.
+            </p>
+
+            <a
+              class="boton"
+              href="https://maps.app.goo.gl/cPvpsnEembLMyHRw8"
+              target="_blank"
+              rel="noopener">
+              Cómo llegar
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+
+    <button
+      class="lightbox-cerrar"
+      id="lightboxCerrar"
+      aria-label="Cerrar">
+      &times;
+    </button>
+
+    <button
+      class="lightbox-control lightbox-anterior"
+      id="lightboxAnterior"
+      aria-label="Fotografía anterior">
+      &#10094;
+    </button>
+
+    <img
+      class="lightbox-imagen"
+      id="lightboxImagen"
+      src=""
+      alt="Fotografía ampliada de Ollin Taekwondo Ayotla">
+
+    <button
+      class="lightbox-control lightbox-siguiente"
+      id="lightboxSiguiente"
+      aria-label="Fotografía siguiente">
+      &#10095;
+    </button>
+
+    <div class="lightbox-contador" id="lightboxContador"></div>
+
+  </div>
+
+  <a
+    class="whatsapp-flotante"
+    href="#"
+    id="whatsappFlotante"
+    aria-label="Contactar por WhatsApp"
+    title="WhatsApp">
+    ✆
+  </a>
+
+  <footer>
+    <div class="envoltura">
+      © <span id="anio"></span> Ollin Taekwondo Ayotla · IMPD.
+      Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- WHATSAPP Y NAVEGACIÓN -->
+  <script>
+    (() => {
+      "use strict";
+
+      const telefonoWhatsApp = "525547729818";
+
+      const mensajeWhatsApp =
+        "¡Hola! Me gustaría recibir información sobre Ollin Taekwondo Ayotla. " +
+        "Quisiera conocer los horarios de clases, costos, requisitos de inscripción " +
+        "y detalles sobre la formación deportiva. Muchas gracias.";
+
+      function abrirWhatsApp(event) {
+        event.preventDefault();
+
+        const mensaje = encodeURIComponent(mensajeWhatsApp);
+
+        window.open(
+          "https://wa.me/" + telefonoWhatsApp + "?text=" + mensaje,
+          "_blank",
+          "noopener"
+        );
+      }
+
+      [
+        "botonInformes",
+        "botonContacto",
+        "botonContactoSeccion",
+        "whatsappFlotante"
+      ].forEach(id => {
+        const boton = document.getElementById(id);
+
+        if (boton) {
+          boton.addEventListener("click", abrirWhatsApp);
+        }
+      });
+
+      document.getElementById("anio").textContent =
+        new Date().getFullYear();
+
+      document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+        enlace.addEventListener("click", event => {
+
+          const destino = document.querySelector(
+            enlace.getAttribute("href")
+          );
+
+          if (destino) {
+            event.preventDefault();
+
+            destino.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+          }
+
+        });
+      });
+
+    })();
+  </script>
+
+  <!-- GALERÍA AUTOMÁTICA Y LIGHTBOX -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+
+      const contenedor =
+        document.getElementById("contenedorGaleria");
+
+      const botonAnterior =
+        document.getElementById("fotoAnterior");
+
+      const botonSiguiente =
+        document.getElementById("fotoSiguiente");
+
+      const indicadores =
+        document.getElementById("indicadoresGaleria");
+
+      const lightbox =
+        document.getElementById("lightbox");
+
+      const lightboxImagen =
+        document.getElementById("lightboxImagen");
+
+      const lightboxCerrar =
+        document.getElementById("lightboxCerrar");
+
+      const lightboxAnterior =
+        document.getElementById("lightboxAnterior");
+
+      const lightboxSiguiente =
+        document.getElementById("lightboxSiguiente");
+
+      const lightboxContador =
+        document.getElementById("lightboxContador");
+
+      if (
+        !contenedor ||
+        !botonAnterior ||
+        !botonSiguiente ||
+        !indicadores ||
+        !lightbox ||
+        !lightboxImagen ||
+        !lightboxCerrar ||
+        !lightboxAnterior ||
+        !lightboxSiguiente ||
+        !lightboxContador
+      ) {
+        console.error(
+          "No se encontraron todos los elementos de la galería."
+        );
+        return;
+      }
+
+      let fotos = [];
+      let indiceActual = 0;
+      let temporizador = null;
+      let imagenes = [];
+      let puntos = [];
+
+      function actualizarLightbox() {
+        lightboxImagen.src = fotos[indiceActual];
+
+        lightboxContador.textContent =
+          (indiceActual + 1) + " / " + fotos.length;
+      }
+
+      function mostrarFoto(indice) {
+
+        if (!fotos.length) return;
+
+        imagenes[indiceActual].classList.remove("activa");
+        puntos[indiceActual].classList.remove("activo");
+
+        indiceActual =
+          (indice + fotos.length) % fotos.length;
+
+        imagenes[indiceActual].classList.add("activa");
+        puntos[indiceActual].classList.add("activo");
+
+        if (lightbox.classList.contains("activo")) {
+          actualizarLightbox();
+        }
+      }
+
+      function siguienteFoto() {
+        mostrarFoto(indiceActual + 1);
+      }
+
+      function anteriorFoto() {
+        mostrarFoto(indiceActual - 1);
+      }
+
+      function iniciarTemporizador() {
+
+        clearInterval(temporizador);
+
+        if (
+          fotos.length > 1 &&
+          !lightbox.classList.contains("activo")
+        ) {
+          temporizador = setInterval(siguienteFoto, 5000);
+        }
+      }
+
+      function abrirLightbox(indice) {
+
+        indiceActual = indice;
+
+        imagenes.forEach((img, i) => {
+          img.classList.toggle("activa", i === indiceActual);
+        });
+
+        puntos.forEach((punto, i) => {
+          punto.classList.toggle("activo", i === indiceActual);
+        });
+
+        clearInterval(temporizador);
+
+        actualizarLightbox();
+
+        lightbox.classList.add("activo");
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function cerrarLightbox() {
+
+        lightbox.classList.remove("activo");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        lightboxImagen.src = "";
+
+        document.body.style.overflow = "";
+
+        iniciarTemporizador();
+      }
+
+      try {
+
+        const respuesta = await fetch(
+          "/api/galeria",
+          { cache: "no-store" }
+        );
+
+        if (!respuesta.ok) {
+          throw new Error(
+            "El servidor respondió con " + respuesta.status
+          );
+        }
+
+        const resultado = await respuesta.json();
+
+        if (!Array.isArray(resultado)) {
+          throw new Error(
+            "La respuesta de la galería no es una lista."
+          );
+        }
+
+        fotos = resultado;
+
+        if (!fotos.length) {
+
+          const mensaje = contenedor.querySelector(
+            ".galeria-cargando"
+          );
+
+          if (mensaje) {
+            mensaje.textContent =
+              "Próximamente compartiremos fotografías de nuestra escuela.";
+          }
+
+          botonAnterior.hidden = true;
+          botonSiguiente.hidden = true;
+
+          return;
+        }
+
+        const mensaje = contenedor.querySelector(
+          ".galeria-cargando"
+        );
+
+        if (mensaje) {
+          mensaje.remove();
+        }
+
+        fotos.forEach((ruta, indice) => {
+
+          const imagen = document.createElement("img");
+
+          imagen.src = ruta;
+
+          imagen.alt =
+            "Fotografía " +
+            (indice + 1) +
+            " de Ollin Taekwondo Ayotla";
+
+          imagen.className =
+            "imagen-galeria" +
+            (indice === 0 ? " activa" : "");
+
+          imagen.loading =
+            indice === 0 ? "eager" : "lazy";
+
+          imagen.addEventListener("click", () => {
+            abrirLightbox(indice);
+          });
+
+          contenedor.insertBefore(
+            imagen,
+            botonAnterior
+          );
+
+          imagenes.push(imagen);
+
+          const punto = document.createElement("button");
+
+          punto.type = "button";
+
+          punto.className =
+            "indicador-galeria" +
+            (indice === 0 ? " activo" : "");
+
+          punto.setAttribute(
+            "aria-label",
+            "Ver fotografía " + (indice + 1)
+          );
+
+          punto.addEventListener("click", () => {
+            mostrarFoto(indice);
+            iniciarTemporizador();
+          });
+
+          indicadores.appendChild(punto);
+
+          puntos.push(punto);
+
+        });
+
+        botonSiguiente.addEventListener("click", () => {
+          siguienteFoto();
+          iniciarTemporizador();
+        });
+
+        botonAnterior.addEventListener("click", () => {
+          anteriorFoto();
+          iniciarTemporizador();
+        });
+
+        lightboxCerrar.addEventListener(
+          "click",
+          cerrarLightbox
+        );
+
+        lightboxSiguiente.addEventListener(
+          "click",
+          siguienteFoto
+        );
+
+        lightboxAnterior.addEventListener(
+          "click",
+          anteriorFoto
+        );
+
+        lightbox.addEventListener("click", event => {
+
+          if (event.target === lightbox) {
+            cerrarLightbox();
+          }
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+          if (!lightbox.classList.contains("activo")) {
+            return;
+          }
+
+          if (event.key === "Escape") {
+            cerrarLightbox();
+          }
+
+          if (event.key === "ArrowRight") {
+            siguienteFoto();
+          }
+
+          if (event.key === "ArrowLeft") {
+            anteriorFoto();
+          }
+
+        });
+
+        if (fotos.length <= 1) {
+
+          botonAnterior.hidden = true;
+          botonSiguiente.hidden = true;
+
+          lightboxAnterior.hidden = true;
+          lightboxSiguiente.hidden = true;
+
+        }
+
+        iniciarTemporizador();
+
+        console.log(
+          "Galería cargada correctamente:",
+          fotos.length,
+          "fotografías"
+        );
+
+      } catch (error) {
+
+        console.error(
+          "Error al cargar la galería:",
+          error
+        );
+
+        const mensaje = contenedor.querySelector(
+          ".galeria-cargando"
+        );
+
+        if (mensaje) {
+          mensaje.textContent =
+            "No fue posible cargar las fotografías. Intenta recargar la página.";
+        }
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>

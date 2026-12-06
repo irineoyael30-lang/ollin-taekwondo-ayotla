@@ -1,0 +1,1139 @@
+/* =================================
+   PALETA INSTITUCIONAL IMPD
+================================= */
+
+:root {
+    --negro: #171414;
+    --negro-suave: #201A19;
+    --rojo: #B5121B;
+    --rojo-claro: #D3262E;
+    --naranja: #D96A2B;
+    --marfil: #F4E9DD;
+    --blanco: #FFFFFF;
+    --gris: #68605C;
+}
+
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--marfil);
+    color: var(--negro);
+}
+
+a {
+    text-decoration: none;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+
+/* =================================
+   ENCABEZADO Y NAVEGACIÓN
+================================= */
+
+.encabezado {
+    width: 100%;
+    min-height: 85px;
+    background-color: var(--negro);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.35);
+    border-bottom: 2px solid var(--rojo);
+}
+
+.logo h2 {
+    color: var(--blanco);
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--rojo-claro);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.menu a {
+    color: var(--blanco);
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.menu a:hover {
+    color: var(--naranja);
+}
+
+.boton-informes {
+    background: linear-gradient(135deg, var(--rojo), var(--naranja));
+    color: var(--blanco);
+
+    padding: 13px 20px;
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+.boton-informes:hover {
+    background: var(--marfil);
+    color: var(--negro);
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   PORTADA PRINCIPAL
+================================= */
+
+.portada {
+    min-height: 680px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 10%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(23, 20, 20, 0.94) 0%,
+            rgba(35, 20, 19, 0.78) 48%,
+            rgba(20, 15, 15, 0.35) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(181, 18, 27, 0.13),
+            transparent
+        ),
+        url("/static/IMG/portada-ollin.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--blanco);
+    position: relative;
+}
+
+.contenido-portada {
+    max-width: 700px;
+}
+
+.contenido-portada > p:first-child {
+    color: #F0784A;
+
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    margin-bottom: 25px;
+}
+
+.contenido-portada h1 {
+    font-size: 65px;
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+
+    font-weight: 800;
+}
+
+.contenido-portada h1 span {
+    color: var(--rojo-claro);
+}
+
+.contenido-portada > p {
+    font-size: 18px;
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+
+    color: #F4E9DD;
+}
+
+.boton-principal {
+    display: inline-block;
+
+    background: linear-gradient(135deg, var(--rojo), var(--naranja));
+    color: var(--blanco);
+
+    padding: 16px 28px;
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+.boton-principal:hover {
+    background: var(--marfil);
+    color: var(--negro);
+
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   SECCIÓN NOSOTROS
+================================= */
+
+.nosotros {
+    padding: 100px 10%;
+
+    text-align: center;
+
+    background-color: var(--marfil);
+}
+
+.nosotros h2 {
+    font-size: 38px;
+
+    margin-bottom: 25px;
+
+    color: var(--negro);
+}
+
+.nosotros h2::after {
+    content: "";
+    display: block;
+
+    width: 75px;
+    height: 4px;
+
+    margin: 18px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--rojo),
+        var(--naranja)
+    );
+
+    border-radius: 5px;
+}
+
+.nosotros p {
+    max-width: 750px;
+
+    margin: auto;
+
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: var(--gris);
+}
+
+
+/* =================================
+   SECCIÓN CONTACTO
+================================= */
+
+.contacto {
+    padding: 90px 10%;
+
+    text-align: center;
+
+    background-color: var(--negro);
+    color: var(--blanco);
+
+    border-top: 3px solid var(--rojo);
+    border-bottom: 3px solid var(--naranja);
+}
+
+.contacto h2 {
+    font-size: 35px;
+
+    margin-bottom: 20px;
+}
+
+.contacto p {
+    font-size: 18px;
+    line-height: 1.7;
+
+    color: var(--marfil);
+}
+
+
+/* =================================
+   SECCIÓN UBICACIÓN
+================================= */
+
+.ubicacion {
+    padding: 90px 10%;
+
+    text-align: center;
+
+    background-color: #FFFFFF;
+}
+
+.ubicacion h2 {
+    font-size: 35px;
+
+    margin-bottom: 20px;
+
+    color: var(--negro);
+}
+
+.ubicacion h2::after {
+    content: "";
+    display: block;
+
+    width: 65px;
+    height: 4px;
+
+    margin: 18px auto 0;
+
+    background: var(--naranja);
+
+    border-radius: 5px;
+}
+
+.ubicacion p {
+    font-size: 17px;
+    color: var(--gris);
+}
+
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+footer {
+    background-color: #100D0D;
+    color: #D5C8BD;
+
+    text-align: center;
+
+    padding: 25px;
+
+    font-size: 14px;
+
+    border-top: 2px solid var(--rojo);
+}
+
+
+/* =================================
+   ADAPTACIÓN PARA TABLETAS
+================================= */
+
+@media (max-width: 1024px) {
+
+    .encabezado {
+        padding: 0 4%;
+    }
+
+    .menu {
+        gap: 18px;
+    }
+
+    .portada {
+        padding: 80px 7%;
+    }
+
+    .contenido-portada h1 {
+        font-size: 55px;
+    }
+
+}
+
+
+/* =================================
+   ADAPTACIÓN PARA CELULARES
+================================= */
+
+@media (max-width: 768px) {
+
+    section {
+        scroll-margin-top: 180px;
+    }
+
+    .encabezado {
+        min-height: auto;
+
+        padding: 20px;
+
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .logo h2 {
+        font-size: 23px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .boton-informes {
+        display: none;
+    }
+
+    .portada {
+        min-height: 550px;
+
+        padding: 60px 7%;
+
+        background-position: center;
+    }
+
+    .contenido-portada h1 {
+        font-size: 42px;
+    }
+
+    .contenido-portada > p:first-child {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .contenido-portada > p {
+        font-size: 16px;
+    }
+
+    .nosotros,
+    .contacto,
+    .ubicacion {
+        padding: 70px 7%;
+    }
+
+    .nosotros h2,
+    .contacto h2,
+    .ubicacion h2 {
+        font-size: 28px;
+    }
+
+    .nosotros p,
+    .contacto p {
+        font-size: 16px;
+    }
+
+}
+
+
+/* =================================
+   CELULARES PEQUEÑOS
+================================= */
+
+@media (max-width: 400px) {
+
+    .logo h2 {
+        font-size: 20px;
+    }
+
+    .menu {
+        gap: 13px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .contenido-portada h1 {
+        font-size: 35px;
+    }
+
+}
+/* LOGOTIPO OLLIN */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   SECCIÓN CONOCE NUESTRA ESCUELA
+========================================== */
+
+.nosotros {
+    position: relative;
+    padding: 100px 7%;
+    background:
+        linear-gradient(
+            rgba(15, 12, 12, 0.90),
+            rgba(15, 12, 12, 0.94)
+        ),
+        url("../IMG/nosotros-ollin.jpg") center/cover no-repeat;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.contenido-nosotros {
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.subtitulo-seccion {
+    color: #ED252D;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.nosotros h2 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.nosotros .contenido-nosotros > h3 {
+    color: #ED252D;
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.texto-institucional {
+    text-align: center;
+    font-size: 17px;
+    color: #e5e5e5;
+    margin-bottom: 15px;
+}
+
+.contenido-nosotros > p:not(.subtitulo-seccion) {
+    text-align: center;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: 0 auto 25px;
+    color: #dddddd;
+}
+
+
+/* BLOQUES INSTITUCIONALES */
+
+.bloque-institucional {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(215, 25, 32, 0.55);
+    border-left: 4px solid #D71920;
+    border-radius: 8px;
+    padding: 28px;
+    margin-top: 22px;
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.bloque-institucional:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ED252D;
+}
+
+.bloque-institucional h3 {
+    color: #ED252D;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.bloque-institucional p {
+    color: #eeeeee;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* LEMAS INSTITUCIONALES */
+
+.lemas-institucionales {
+    text-align: center;
+    margin-top: 55px;
+    padding: 30px 15px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.lemas-institucionales p {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.lemas-institucionales p:first-child {
+    color: #ED252D;
+}
+
+
+/* ==========================================
+   GALERÍA
+========================================== */
+
+.galeria {
+    padding: 80px 7%;
+    text-align: center;
+    background: #F4E9DD;
+}
+
+.galeria h2 {
+    font-size: 36px;
+    color: #171414;
+    margin-bottom: 15px;
+}
+
+.galeria > p {
+    color: #68605C;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.contenedor-galeria {
+    max-width: 1050px;
+    min-height: 300px;
+    margin: auto;
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+   BOTÓN FLOTANTE WHATSAPP
+========================================== */
+
+.whatsapp-flotante {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    right: 25px;
+    bottom: 25px;
+    background: #25D366;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+    z-index: 9999;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.whatsapp-flotante:hover {
+    transform: scale(1.1);
+    box-shadow: 0 7px 22px rgba(0,0,0,0.45);
+}
+
+.whatsapp-flotante svg {
+    width: 34px;
+    height: 34px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .nosotros {
+        padding: 65px 6%;
+    }
+
+    .nosotros h2 {
+        font-size: 29px;
+    }
+
+    .nosotros .contenido-nosotros > h3 {
+        font-size: 21px;
+    }
+
+    .bloque-institucional {
+        padding: 22px;
+    }
+
+    .lemas-institucionales p {
+        font-size: 20px;
+    }
+
+    .galeria {
+        padding: 60px 6%;
+    }
+
+    .whatsapp-flotante {
+        width: 55px;
+        height: 55px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+}
+
+/* =================================
+   DISEÑO DE UBICACIÓN OLLIN
+================================= */
+
+.ubicacion {
+    padding: 90px 7%;
+    text-align: center;
+    background: #F4E9DD;
+}
+
+.ubicacion h2 {
+    color: #171414;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.ubicacion > p {
+    color: #68605C;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.mapa-ubicacion {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 55px 30px;
+    background: linear-gradient(145deg, #201A19, #171414);
+    border: 1px solid #B5121B;
+    border-top: 5px solid #D96A2B;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.mapa-ubicacion h3 {
+    color: #ffffff;
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.mapa-ubicacion p {
+    color: #dddddd;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.boton-mapa {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, #B5121B, #D96A2B);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.boton-mapa:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(181, 18, 27, 0.4);
+}
+
+@media (max-width: 768px) {
+    .ubicacion {
+        padding: 65px 6%;
+    }
+
+    .mapa-ubicacion {
+        padding: 40px 20px;
+    }
+
+    .mapa-ubicacion h3 {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================
+   GALERÍA OLLIN TAEKWONDO AYOTLA
+   Diseño visual y presentación de fotografías
+========================================== */
+
+.galeria {
+    padding: 90px 7%;
+    text-align: center;
+    background: linear-gradient(
+        180deg,
+        #F4E9DD 0%,
+        #FFFFFF 100%
+    );
+}
+
+.galeria h2 {
+    font-size: 38px;
+    color: #171414;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.galeria > p {
+    color: #68605C;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+/* Marco principal */
+
+.contenedor-galeria {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    aspect-ratio: 16 / 9;
+    min-height: 300px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    background: #171414;
+    border: 3px solid #B5121B;
+    border-radius: 14px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.22),
+        0 0 15px rgba(181, 18, 27, 0.12);
+}
+
+/* Fotografías */
+
+.imagen-galeria {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    background: #171414;
+
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.imagen-galeria.activa {
+    opacity: 1;
+}
+
+/* Mensaje mientras carga la galería */
+
+.galeria-cargando {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    color: #F4E9DD;
+    font-size: 18px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Botones para cambiar fotografías */
+
+.control-galeria {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+
+    background: rgba(23, 20, 20, 0.75);
+    color: #FFFFFF;
+
+    font-size: 23px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.control-galeria:hover {
+    background: #B5121B;
+    border-color: #D96A2B;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.control-galeria.anterior {
+    left: 18px;
+}
+
+.control-galeria.siguiente {
+    right: 18px;
+}
+
+/* Indicadores inferiores */
+
+.indicadores-galeria {
+    position: absolute;
+    z-index: 6;
+
+    bottom: 15px;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+
+.indicador-galeria {
+    width: 10px;
+    height: 10px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.55);
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.indicador-galeria.activo {
+    width: 27px;
+    border-radius: 10px;
+    background: #D3262E;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 768px) {
+
+    .galeria {
+        padding: 65px 5%;
+    }
+
+    .galeria h2 {
+        font-size: 30px;
+    }
+
+    .galeria > p {
+        font-size: 14px;
+    }
+
+    .contenedor-galeria {
+        aspect-ratio: 4 / 3;
+        min-height: 230px;
+        border-radius: 10px;
+    }
+
+    .control-galeria {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .control-galeria.anterior {
+        left: 10px;
+    }
+
+    .control-galeria.siguiente {
+        right: 10px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .contenedor-galeria {
+        min-height: 200px;
+    }
+
+    .galeria-cargando {
+        font-size: 15px;
+    }
+
+}
+
+/* ==========================================
+   LIGHTBOX - OLLIN TAEKWONDO AYOTLA
+========================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    background: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(8px);
+}
+
+.lightbox.activo {
+    display: flex;
+}
+
+.lightbox-imagen {
+    max-width: 90%;
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border: 2px solid #B5121B;
+    border-radius: 8px;
+
+    box-shadow: 0 0 35px rgba(181, 18, 27, 0.25);
+
+    animation: aparecerImagen 0.3s ease;
+}
+
+@keyframes aparecerImagen {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Botón cerrar */
+
+.lightbox-cerrar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #B5121B;
+    color: white;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Botones anterior y siguiente */
+
+.lightbox-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+
+    background: rgba(181, 18, 27, 0.85);
+    color: white;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.lightbox-control:hover,
+.lightbox-cerrar:hover {
+    background: #D96A2B;
+}
+
+.lightbox-anterior {
+    left: 25px;
+}
+
+.lightbox-siguiente {
+    right: 25px;
+}
+
+/* Contador de fotografías */
+
+.lightbox-contador {
+    position: absolute;
+    bottom: 20px;
+
+    color: white;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox-imagen {
+        max-width: 95%;
+        max-height: 75vh;
+    }
+
+    .lightbox-cerrar {
+        top: 12px;
+        right: 12px;
+    }
+
+    .lightbox-control {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .lightbox-anterior {
+        left: 8px;
+    }
+
+    .lightbox-siguiente {
+        right: 8px;
+    }
+
+}
