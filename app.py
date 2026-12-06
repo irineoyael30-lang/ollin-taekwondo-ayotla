@@ -11,7 +11,7 @@ def inicio():
 @app.route("/api/galeria")
 def api_galeria():
     carpeta_galeria = os.path.join(
-        app.static_folder, "IMG", "galeria"
+        app.static_folder, "img", "galeria"
     )
 
     extensiones = (".jpg", ".jpeg", ".png", ".webp")
@@ -28,11 +28,10 @@ def api_galeria():
     )
 
     return jsonify([
-        f"/static/IMG/galeria/{nombre}"
+        f"/static/img/galeria/{nombre}"
         for nombre in archivos
     ])
 
 
 if __name__ == "__main__":
     app.run(debug=True)
-    
