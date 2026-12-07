@@ -124,7 +124,16 @@
         linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.55)),
         url("/static/img/portada-ollin.jpg") center/cover no-repeat;
     }
-
+@media (max-width: 768px) { 
+  .hero {
+      background-size: cover, 
+    cover, contain;
+      background.position: center,
+    center, center top;
+      background-color: #101010; 
+   }
+}
+  
     .hero-contenido {
       padding: 100px 0;
       max-width: 760px;
